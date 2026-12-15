@@ -34,7 +34,7 @@ const apiLimiter = rateLimit({
 });
 
 const loginLimiter = rateLimit({
-    windowMs: 1 * 60 * 1000,
+    windowMs: 15 * 60 * 1000,
     limit: 5,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
@@ -50,11 +50,25 @@ const loginLimiter = rateLimit({
 
 app.use(helmet());
 
+
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    'http://127.0.0.1:5500',
+    'http://localhost:5500'
+].filter(Boolean);
+
 app.use(cors({
-    origin: 'http://127.0.0.1:5500',
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error('Not allowed by CORS'));
+    },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 
 // ===============================
 // BODY PARSER

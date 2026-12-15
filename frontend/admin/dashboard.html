@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MatePact</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+    html,
+    body {
+        overscroll-behavior-x: none;
+    }
+
+    body {
+        touch-action: pan-y pinch-zoom;
+    }
+</style>
+</head>
+
+<body class="admin-dashboard-page">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="sidebar-brand">
+            <a href="dashboard.html" class="admin-logo">
+                Mate<span>Pact.</span>
+            </a>
+            <p>ADMINISTRATOR PANEL</p>
+        </div>
+
+        <!-- PROFILE ADMIN -->
+        <div class="sidebar-profile">
+            <div class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div>
+                <h6 id="adminProfileName">Administrator</h6>
+                <span id="adminProfileRole">Super Admin</span>
+            </div>
+        </div>
+
+        <!-- MENU UTAMA -->
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#dashboard" class="active" data-section="dashboard">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#pengguna" data-section="pengguna">
+                <i class="bi bi-people"></i>
+                <span>Manajemen Pengguna</span>
+            </a>
+
+            <a href="#pengaturan" data-section="pengaturan">
+                <i class="bi bi-gear"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+            <a href="login.html" id="logoutButton">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="sidebar-toggle" id="sidebarToggle" type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5 id="pageTitle">Dashboard</h5>
+                    <p id="pageDescription">
+                        Ringkasan aktivitas dan informasi MatePact.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="topbar-admin">
+                <div class="topbar-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <strong id="topbarAdminName">Administrator</strong>
+                    <span id="topbarAdminRole">Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+            <!-- ================================= -->
+            <!-- SECTION DASHBOARD -->
+            <!-- ================================= -->
+
+            <section id="section-dashboard" class="admin-page-section active">
+
+                <div class="welcome-section">
+                    <div>
+                        <h3>Selamat Datang, Administrator!</h3>
+                        <p>
+                            Berikut adalah ringkasan aktivitas platform MatePact.
+                        </p>
+                    </div>
+
+                    <div class="date-information">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+
+
+                <!-- STATISTIC CARDS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-orange">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Pengguna</p>
+                                <h3 id="totalUsers">0</h3>
+                                <span>Pengguna terdaftar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-blue">
+                                <i class="bi bi-mortarboard"></i>
+                            </div>
+
+                            <div>
+                                <p>Mahasiswa</p>
+                                <h3 id="totalStudents">0</h3>
+                                <span>Pengguna mahasiswa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-purple">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+
+                            <div>
+                                <p>Dosen</p>
+                                <h3 id="totalLecturers">0</h3>
+                                <span>Pengguna dosen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT REGISTRATIONS -->
+                <div class="content-card">
+
+                    <div class="content-card-header">
+                        <div>
+                            <h5>Pendaftaran Terbaru</h5>
+                            <p>Daftar pengguna yang baru mendaftar.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-outline-mate"
+                            data-section="pengguna"
+                        >
+                            Lihat Semua
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-search mb-3">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="text"
+                            id="registrationSearch"
+                            placeholder="Cari nama atau email..."
+                        >
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Pengguna</th>
+                                    <th>Peran</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Status Akun</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="registrationTable">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- SECTION MANAJEMEN PENGGUNA -->
+            <!-- ================================= -->
+
+            <section id="section-pengguna" class="admin-page-section">
+
+                <div class="section-intro">
+                    <h3>Manajemen Pengguna</h3>
+                    <p>
+                        Lihat dan kelola seluruh akun yang terdaftar di MatePact.
+                    </p>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="content-card-header">
+                        <div>
+                            <h5 id="userTableTitle">Data Pengguna</h5>
+                            <p id="userTableDescription">
+                                Informasi seluruh akun mahasiswa dan dosen.
+                            </p>
+                        </div>
+
+                        <span class="total-user-label">
+                            Total: <strong id="managementUserCount">0</strong> pengguna
+                        </span>
+                    </div>
+
+                    <!-- FILTER STATUS PENGGUNA -->
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary active"
+                            data-user-view="all"
+                        >
+                            <i class="bi bi-people me-1"></i>
+                            Semua
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-user-view="active"
+                        >
+                            <i class="bi bi-check-circle me-1"></i>
+                            Aktif
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-user-view="inactive"
+                        >
+                            <i class="bi bi-pause-circle me-1"></i>
+                            Nonaktif
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-user-view="deleted"
+                        >
+                            <i class="bi bi-trash me-1"></i>
+                            Sampah
+                        </button>
+
+                    </div>
+
+                    <!-- PENCARIAN -->
+                    <div class="table-search mb-3">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="text"
+                            id="userSearch"
+                            placeholder="Cari nama, email, atau peran..."
+                        >
+                    </div>
+
+                    <!-- TABEL PENGGUNA -->
+                    <div class="table-responsive">
+
+                        <table class="table admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Nama Pengguna</th>
+                                    <th>Peran</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="userTable">
+                                <!-- Data pengguna dimuat dari PostgreSQL -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="userEmpty" class="empty-message" hidden>
+                        Pengguna tidak ditemukan.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- SECTION PENGATURAN -->
+            <!-- ================================= -->
+
+            <section id="section-pengaturan" class="admin-page-section">
+
+                <div class="section-intro">
+                    <h3>Pengaturan</h3>
+                    <p>
+                        Atur informasi dasar dan preferensi sistem MatePact.
+                    </p>
+                </div>
+
+                <div class="content-card settings-card">
+
+                    <div class="content-card-header">
+                        <div>
+                            <h5>Pengaturan Umum</h5>
+                            <p>Informasi dasar platform.</p>
+                        </div>
+                    </div>
+
+                    <form id="settingsForm">
+
+                        <div class="mb-3">
+                            <label for="platformName" class="form-label">
+                                Nama Platform
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control settings-input"
+                                id="platformName"
+                                value="MatePact"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="platformEmail" class="form-label">
+                                Email Platform
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control settings-input"
+                                id="platformEmail"
+                                value="support@matepact.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="platformDescription" class="form-label">
+                                Deskripsi Platform
+                            </label>
+
+                            <textarea
+                                class="form-control settings-input"
+                                id="platformDescription"
+                                rows="4"
+                            >Platform kolaborasi akademik untuk mahasiswa dan dosen.</textarea>
+                        </div>
+
+                        <div class="settings-divider"></div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+                            <div>
+                                <strong>Mode Pemeliharaan</strong>
+                                <p class="text-muted small mb-0">
+                                    Aktifkan untuk menandai platform sedang dalam pemeliharaan.
+                                </p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="maintenanceMode"
+                                >
+                            </div>
+                        </div>
+
+                        <div id="settingsMessage" class="alert d-none"></div>
+
+                        <button type="submit" class="btn-admin-save">
+                            <i class="bi bi-save me-2"></i>
+                            Simpan Pengaturan
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="dashboard-footer">
+            &copy; 2026 MatePact. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- MODAL DETAIL PENGGUNA -->
+    <!-- ================================= -->
+
+    <div class="modal fade" id="userDetailModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Detail Pengguna</h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="modal-user-profile">
+                        <div class="modal-avatar">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <h5 id="detailUserName">Nama Pengguna</h5>
+                        <span id="detailUserRole">Peran</span>
+                    </div>
+
+                    <div class="modal-detail-list">
+
+                        <div>
+                            <span>Email</span>
+                            <strong id="detailUserEmail">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Status</span>
+                            <strong id="detailUserStatus">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

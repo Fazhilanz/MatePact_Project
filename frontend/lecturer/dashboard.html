@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Dosen | MatePact</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/lecturer.css">
+
+    <style>
+    html,
+    body {
+        overscroll-behavior-x: none;
+    }
+
+    body {
+        touch-action: pan-y pinch-zoom;
+    }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-icon"><i class="bi bi-people-fill"></i></span>
+            <span>Mate<span>Pact</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+            </a>
+            <a href="#explore" class="nav-link" data-section="explore">
+                <i class="bi bi-search"></i><span>Explore Projects</span>
+            </a>
+            <a href="#projects" class="nav-link" data-section="projects">
+                <i class="bi bi-folder2-open"></i><span>My Projects</span>
+            </a>
+            <a href="#applicants" class="nav-link" data-section="applicants">
+                <i class="bi bi-person-check"></i><span>Applicant Management</span>
+                <span class="nav-count" id="applicantNavCount">3</span>
+            </a>
+            <a href="#activities" class="nav-link" data-section="activities">
+                <i class="bi bi-clock-history"></i><span>My Activities</span>
+            </a>
+            <a href="#pacts" class="nav-link" data-section="pacts">
+                <i class="bi bi-file-earmark-check"></i><span>Seal the Pact</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label mt-4">AKUN</div>
+        <nav class="sidebar-nav">
+            <a href="#profile" class="nav-link" data-section="profile">
+                <i class="bi bi-person-circle"></i><span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon"><i class="bi bi-question-circle"></i></div>
+                <strong>Butuh bantuan?</strong>
+                <p>Hubungi tim MatePact jika kamu mengalami kendala.</p>
+                <a href="mailto:support@matepact.com">Hubungi kami</a>
+            </div>
+            <button class="logout-button" id="logoutButton">
+                <i class="bi bi-box-arrow-left"></i><span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Buka menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageDescription">Pantau aktivitas dan kolaborasi akademikmu.</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="notificationButton" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <button class="profile-shortcut" data-go-section="profile">
+                    <span class="avatar">DR</span>
+                    <span class="profile-shortcut-text">
+                        <strong id="topbarName">Dr. Raka Pratama</strong>
+                        <small>Dosen</small>
+                    </span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="section-dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span class="welcome-label">LECTURER WORKSPACE</span>
+                        <h2>Selamat datang, <span id="welcomeName">Dr. Raka!</span></h2>
+                        <p>Kelola proyek akademik dan temukan mahasiswa berbakat untuk berkolaborasi.</p>
+                        <button class="btn-primary-custom" data-go-section="projects">
+                            Kelola Proyek <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="welcome-illustration">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div><h3>Ringkasan Aktivitas</h3><p>Informasi singkat mengenai aktivitas proyekmu.</p></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><i class="bi bi-folder2-open"></i></div>
+                        <span>Total Proyek</span>
+                        <strong id="statProjects">4</strong>
+                        <small>Proyek yang kamu kelola</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="bi bi-people"></i></div>
+                        <span>Total Pendaftar</span>
+                        <strong id="statApplicants">8</strong>
+                        <small>Mahasiswa yang mendaftar</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+                        <span>Kolaborasi Aktif</span>
+                        <strong id="statActive">2</strong>
+                        <small>Proyek sedang berjalan</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="bi bi-file-earmark-check"></i></div>
+                        <span>Menunggu Pact</span>
+                        <strong id="statPacts">2</strong>
+                        <small>Kesepakatan perlu ditinjau</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div><h3>Proyek Terbaru</h3><p>Proyek yang sedang kamu kelola.</p></div>
+                            <button class="text-link" data-go-section="projects">Lihat semua <i class="bi bi-arrow-right"></i></button>
+                        </div>
+                        <div id="recentProjects"></div>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div><h3>Aktivitas Terbaru</h3><p>Pembaruan aktivitas akunmu.</p></div>
+                            <button class="text-link" data-go-section="activities">Lihat semua</button>
+                        </div>
+                        <div id="recentActivities" class="mini-activity-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPLORE PROJECTS -->
+            <section class="page-section" id="section-explore">
+                <div class="section-heading">
+                    <div><h3>Explore Projects</h3><p>Temukan proyek kolaborasi dari civitas akademika MatePact.</p></div>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="exploreSearch" placeholder="Cari nama proyek atau bidang...">
+                    </div>
+                    <select id="exploreCategory" class="form-select">
+                        <option value="all">Semua Kategori</option>
+                        <option value="Teknologi">Teknologi</option>
+                        <option value="Penelitian">Penelitian</option>
+                        <option value="Desain">Desain</option>
+                        <option value="Bisnis">Bisnis</option>
+                    </select>
+                    <select id="exploreStatus" class="form-select">
+                        <option value="all">Semua Status</option>
+                        <option value="open">Pendaftaran Dibuka</option>
+                        <option value="closed">Pendaftaran Ditutup</option>
+                    </select>
+                </div>
+                <div class="project-grid" id="exploreProjects"></div>
+                <div class="empty-state d-none" id="exploreEmpty">
+                    <i class="bi bi-search"></i><h4>Proyek tidak ditemukan</h4>
+                    <p>Coba gunakan kata kunci atau kategori lainnya.</p>
+                </div>
+            </section>
+
+            <!-- MY PROJECTS -->
+            <section class="page-section" id="section-projects">
+                <div class="section-heading section-heading-action">
+                    <div><h3>My Projects</h3><p>Buat dan kelola proyek kolaborasi yang kamu miliki.</p></div>
+                    <button class="btn-primary-custom" id="createProjectButton">
+                        <i class="bi bi-plus-lg"></i> Buat Proyek
+                    </button>
+                </div>
+                <div class="tabs-row" id="projectTabs">
+                    <button class="tab-button active" data-filter="all">Semua</button>
+                    <button class="tab-button" data-filter="open">Pendaftaran Dibuka</button>
+                    <button class="tab-button" data-filter="active">Berjalan</button>
+                    <button class="tab-button" data-filter="completed">Selesai</button>
+                </div>
+                <div class="project-grid" id="myProjects"></div>
+                <div class="empty-state d-none" id="myProjectsEmpty">
+                    <i class="bi bi-folder-plus"></i><h4>Belum ada proyek</h4>
+                    <p>Buat proyek pertamamu untuk memulai kolaborasi.</p>
+                </div>
+            </section>
+
+            <!-- APPLICANTS -->
+            <section class="page-section" id="section-applicants">
+                <div class="section-heading">
+                    <div><h3>Applicant Management</h3><p>Tinjau dan kelola mahasiswa yang mendaftar ke proyekmu.</p></div>
+                </div>
+                <div class="stats-grid compact-stats">
+                    <div class="stat-card"><span>Total Pendaftar</span><strong id="appTotal">8</strong></div>
+                    <div class="stat-card"><span>Menunggu Review</span><strong id="appPending">3</strong></div>
+                    <div class="stat-card"><span>Diterima</span><strong id="appAccepted">3</strong></div>
+                    <div class="stat-card"><span>Ditolak</span><strong id="appRejected">2</strong></div>
+                </div>
+                <div class="content-card table-card">
+                    <div class="table-toolbar">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="applicantSearch" placeholder="Cari nama mahasiswa atau proyek...">
+                        </div>
+                        <select id="applicantFilter" class="form-select">
+                            <option value="all">Semua Status</option>
+                            <option value="pending">Menunggu Review</option>
+                            <option value="accepted">Diterima</option>
+                            <option value="rejected">Ditolak</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table custom-table">
+                            <thead><tr><th>Mahasiswa</th><th>Proyek</th><th>Tanggal Daftar</th><th>Status</th><th>Aksi</th></tr></thead>
+                            <tbody id="applicantsTable"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty-table d-none" id="applicantsEmpty">Tidak ada pendaftar yang sesuai.</div>
+                </div>
+            </section>
+
+            <!-- ACTIVITIES -->
+            <section class="page-section" id="section-activities">
+                <div class="section-heading"><div><h3>My Activities</h3><p>Riwayat aktivitas dan perkembangan kolaborasimu.</p></div></div>
+                <div class="content-card">
+                    <div class="activity-timeline" id="activityTimeline"></div>
+                </div>
+            </section>
+
+                    <!-- SEAL THE PACT -->
+            <section class="page-section" id="section-pact">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Seal the Pact</h3>
+                        <p>Kelola kesepakatan kolaborasi antara dosen dan mahasiswa.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-warning"
+                        id="btnCreatePact"
+                        onclick="openCreatePactModal()">
+                        <i class="bi bi-plus-lg"></i>
+                        Create Pact
+                    </button>
+                </div>
+
+                <div class="pact-info-banner">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <p>
+                        Periksa detail kesepakatan sebelum memberikan persetujuan.
+                        Kesepakatan yang disetujui menandai dimulainya kolaborasi.
+                    </p>
+                </div>
+
+                <div class="pact-grid" id="pactList"></div>
+
+                <div class="empty-state d-none" id="pactsEmpty">
+                    <i class="bi bi-file-earmark-check"></i>
+                    <h4>Belum ada kesepakatan</h4>
+                    <p>Kesepakatan kolaborasi akan muncul di sini.</p>
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page-section" id="section-profile">
+                <div class="section-heading"><div><h3>My Profile</h3><p>Kelola informasi profil akademikmu.</p></div></div>
+                <div class="content-card profile-card">
+                    <div class="profile-cover"></div>
+                    <div class="profile-identity">
+                        <div class="avatar avatar-large">DR</div>
+                        <div><h3 id="profileDisplayName">Dr. Raka Pratama</h3><p>Dosen · Universitas Nusantara</p></div>
+                    </div>
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-section-title">Informasi Pribadi</div>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Nama Lengkap</label><input class="form-control" id="profileName" required></div>
+                            <div class="col-md-6"><label class="form-label">Email Akademik</label><input class="form-control" id="profileEmail" type="email" required></div>
+                            <div class="col-md-6"><label class="form-label">NIDN / NIP</label><input class="form-control" id="profileIdentifier"></div>
+                            <div class="col-md-6"><label class="form-label">Program Studi</label><input class="form-control" id="profileStudy"></div>
+                            <div class="col-md-6"><label class="form-label">Fakultas</label><input class="form-control" id="profileFaculty"></div>
+                            <div class="col-md-6"><label class="form-label">Universitas</label><input class="form-control" id="profileUniversity"></div>
+                            <div class="col-12"><label class="form-label">Tentang Saya</label><textarea class="form-control" id="profileBio" rows="4" placeholder="Ceritakan bidang keahlian dan minat akademikmu..."></textarea></div>
+                        </div>
+                        <div class="form-actions"><button type="submit" class="btn-primary-custom">Simpan Perubahan</button></div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal fade" id="projectDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header"><h5 class="modal-title">Detail Proyek</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="projectDetailContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- CREATE PROJECT MODAL -->
+<div class="modal fade" id="createProjectModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <form id="createProjectForm">
+                <div class="modal-header"><h5 class="modal-title">Buat Proyek Baru</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-12"><label class="form-label">Nama Proyek *</label><input class="form-control" id="newProjectName" required placeholder="Masukkan nama proyek"></div>
+                        <div class="col-md-6"><label class="form-label">Kategori *</label><select class="form-select" id="newProjectCategory" required><option value="">Pilih kategori</option><option>Teknologi</option><option>Penelitian</option><option>Desain</option><option>Bisnis</option></select></div>
+                        <div class="col-md-6"><label class="form-label">Jumlah Anggota Dibutuhkan *</label><input class="form-control" id="newProjectSlots" type="number" min="1" max="30" required value="3"></div>
+                        <div class="col-md-6"><label class="form-label">Batas Pendaftaran *</label><input class="form-control" id="newProjectDeadline" type="date" required></div>
+                        <div class="col-md-6"><label class="form-label">Status</label><select class="form-select" id="newProjectStatus"><option value="open">Pendaftaran Dibuka</option><option value="closed">Pendaftaran Ditutup</option></select></div>
+                        <div class="col-12"><label class="form-label">Deskripsi Proyek *</label><textarea class="form-control" id="newProjectDescription" rows="4" required placeholder="Jelaskan tujuan dan gambaran proyek..."></textarea></div>
+                        <div class="col-12"><label class="form-label">Keahlian yang Dibutuhkan</label><input class="form-control" id="newProjectSkills" placeholder="Contoh: Python, UI/UX, Database"></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn-primary-custom">Simpan Proyek</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- APPLICANT DETAIL MODAL -->
+<div class="modal fade" id="applicantModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header"><h5 class="modal-title">Detail Pendaftar</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="applicantDetailContent"></div>
+            <div class="modal-footer" id="applicantModalActions"></div>
+        </div>
+    </div>
+</div>
+
+<!-- PACT DETAIL MODAL -->
+<div class="modal fade" id="pactModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header"><h5 class="modal-title">Detail Kesepakatan</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="pactDetailContent"></div>
+            <div class="modal-footer" id="pactModalActions"></div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATION MODAL -->
+<div class="modal fade" id="notificationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header"><h5 class="modal-title">Notifikasi</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="notification-item"><i class="bi bi-person-plus"></i><div><strong>Pendaftar baru</strong><p>Mahasiswa baru mendaftar ke proyekmu.</p><small>10 menit yang lalu</small></div></div>
+                <div class="notification-item"><i class="bi bi-file-earmark-check"></i><div><strong>Kesepakatan menunggu</strong><p>Ada kesepakatan kolaborasi yang perlu ditinjau.</p><small>1 jam yang lalu</small></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal fade" id="logoutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content custom-modal text-center p-3">
+            <div class="modal-body">
+                <div class="logout-icon"><i class="bi bi-box-arrow-right"></i></div>
+                <h5>Keluar dari akun?</h5>
+                <p class="text-muted">Apakah kamu yakin ingin keluar dari Dashboard Dosen?</p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light flex-fill" data-bs-dismiss="modal">Batal</button>
+                    <button class="btn btn-danger flex-fill" id="confirmLogout">Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast custom-toast" role="alert">
+        <div class="toast-body"><i class="bi bi-check-circle-fill"></i><span id="toastMessage">Berhasil.</span></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/lecturer.js"></script>
+
+
+<!-- CREATE PACT MODAL -->
+<div class="modal fade" id="createPactModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Pact</h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="createPactForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Team</label>
+
+                        <select
+                            class="form-select"
+                            id="pactTeamId"
+                            required>
+                            <option value="">Choose your team</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pact Title</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="pactTitle"
+                            maxlength="150"
+                            placeholder="Enter pact title"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+
+                        <textarea
+                            class="form-control"
+                            id="pactDescription"
+                            rows="4"
+                            placeholder="Describe the agreement...">
+                        </textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-warning">
+                            Create Pact
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

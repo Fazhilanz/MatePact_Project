@@ -69,12 +69,7 @@ isVerified: {
     field: 'is_verified'
 },
 
-verificationStatus: {
-    type: DataTypes.ENUM('pending', 'approved', 'rejected'),
-    allowNull: false,
-    defaultValue: 'pending',
-    field: 'verification_status'
-},
+
 
 isActive: {
     type: DataTypes.BOOLEAN,

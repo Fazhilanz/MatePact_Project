@@ -1,6 +1,6 @@
 const { Sequelize } = require('sequelize');
+const pg = require('pg');
 require('dotenv').config();
-
 let sequelize;
 
 if (process.env.NODE_ENV === 'production') {

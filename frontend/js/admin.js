@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:3000/api";
+const API_BASE_URL = 'https://mate-pact-project.vercel.app/api';
 
 document.addEventListener("DOMContentLoaded", async function () {
 
@@ -48,7 +48,7 @@ async function apiRequest(endpoint, options = {}) {
         throw new Error("Sesi admin berakhir. Silakan login kembali.");
     }
 
-    const response = await fetch(`${API_URL}${endpoint}`, {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
         headers: {
             ...(options.headers || {}),
@@ -239,7 +239,7 @@ async function apiRequest(endpoint, options = {}) {
 
             try {
 
-                const response = await fetch(`${API_URL}/auth/login`, {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

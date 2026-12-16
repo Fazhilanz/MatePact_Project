@@ -1,7 +1,7 @@
 
 console.log("MatePact berhasil dimuat!");
 
-const API_URL = "http://127.0.0.1:3000/api";
+const API_URL = "https://mate-pact-project.vercel.app/api";
 
 // LOGIN
 const loginForm = document.getElementById("loginForm");

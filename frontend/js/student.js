@@ -59,7 +59,7 @@ const CURRENT_USER = {
 };
 
 const STORAGE_KEY = "matepact_db";
-const API_BASE_URL = "http://127.0.0.1:3000/api";
+const API_BASE_URL = 'https://mate-pact-project.vercel.app/api';
 
 let apiTeams = [];
 let apiMyTeams = [];
@@ -2440,7 +2440,7 @@ function renderActivities() {
    PACT API HELPER
 ===================================================== */
 
-const PACT_API_URL = "http://127.0.0.1:3000/api/pacts";
+const PACT_API_URL = "https://mate-pact-project.vercel.app/api/pacts";
 
 async function pactAPI(endpoint = "", options = {}) {
     const token = sessionStorage.getItem("matepactToken");

@@ -1,12 +1,16 @@
+
 const { Sequelize } = require('sequelize');
 const pg = require('pg');
+
 require('dotenv').config();
+
 let sequelize;
 
 if (process.env.NODE_ENV === 'production') {
     // Production: Neon PostgreSQL
     sequelize = new Sequelize(process.env.DATABASE_URL, {
         dialect: 'postgres',
+        dialectModule: pg,
         dialectOptions: {
             ssl: {
                 require: true,
@@ -25,6 +29,7 @@ if (process.env.NODE_ENV === 'production') {
             host: process.env.DB_HOST,
             port: Number(process.env.DB_PORT),
             dialect: 'postgres',
+            dialectModule: pg,
             logging: false
         }
     );
